@@ -1,0 +1,6 @@
+FROM debian:stable-slim
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      hping3 apache2-utils curl iproute2 procps ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+CMD ["sleep", "infinity"]

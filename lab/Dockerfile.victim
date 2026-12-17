@@ -1,0 +1,6 @@
+FROM nginx:alpine
+RUN apk add --no-cache iptables bash coreutils iproute2
+# A recognizable page so we know we're hitting the lab server
+RUN printf '<!doctype html><title>Lab victim</title><h1>DDoS lab victim server</h1><p>If you can read this, the server is up.</p>\n' > /usr/share/nginx/html/index.html
+# Constrained config so a small flood can actually saturate it (teaching lab)
+COPY nginx-lab.conf /etc/nginx/nginx.conf
